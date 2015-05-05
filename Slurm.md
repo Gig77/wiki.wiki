@@ -6,7 +6,11 @@ First make sure that all users submitting to SLURM have the same user and group 
 
 Open `/usr/share/doc/slurm-llnl/slurm-llnl-configurator.html` in a web browser, fill it out, press submit button, and save resulting configuration in file `/etc/slurm-llnl/slurm.conf`.
 
-Copy `/etc/slurm-llnl/slurm.conf` on each node. Alternatively, put the conf file on a shared file system accessible by all nodes. At CCRI, this file was put at `/data_synology/data/slurm/slurm.conf`.
+Copy `/etc/slurm-llnl/slurm.conf` on each node. 
+
+Alternatively, put the conf file on a shared file system accessible by all nodes. At CCRI, this file was put at `/data_synology/data/slurm/slurm.conf`. The daemon startup script at `/etc/init.d/slurm-llnl` was modified to point to the new location:
+
+    CONFDIR=/data_synology/data/slurm 
 
 Create a munge key
 
