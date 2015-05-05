@@ -27,6 +27,13 @@ Start slurm service
 
     sudo /etc/init.d/slurm-llnl start
 
+Permission issues to make munge start
+
+    sudo chown munge /var/run/munge/
+    sudo chmod g-w /var/log
+    sudo chown munge /etc/munge/munge.key 
+    sudo chmod 700 /etc/munge/munge.key
+
 Start munge
 
     sudo /etc/init.d/munge start
