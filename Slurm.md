@@ -12,6 +12,11 @@ Alternatively, put the conf file on a shared file system accessible by all nodes
 
     CONFDIR=/data_synology/data/slurm 
 
+Also put symbolic link to original location to please slurm daemon at startup:
+
+    sudo ln -s /data_synology/data/slurm/slurm.conf /etc/slurm-llnl/slurm.conf
+    sudo chown slurm /etc/slurm-llnl/slurm.conf 
+
 Create a munge key
 
     sudo /usr/sbin/create-munge-key
