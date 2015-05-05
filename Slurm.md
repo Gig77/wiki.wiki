@@ -25,3 +25,25 @@ Start munge
 Test it
 
     srun --ntasks=12 --partition=global --label /bin/hostname
+
+# Administration
+
+Update user/group credentials in SLURM after changing them in Linux
+
+    scontrol reconfig
+
+If slurm daemon fails to start without error message, use this command to see what's wrong
+
+    sudo slurmctld -Dvvvv
+
+Get status of all node
+
+    sinfo
+
+See status of all jobs
+
+    ssqueue -al
+
+Cancel all running jobs from user
+
+    scancel -u <user> 
