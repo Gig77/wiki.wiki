@@ -29,6 +29,4 @@ Test newly created image
 
 # Documentation
 
-Anduril API documentation
-
-    https://bitbucket.org/anduril-dev/anduril
+* [Anduril API](https://bitbucket.org/anduril-dev/anduril)
