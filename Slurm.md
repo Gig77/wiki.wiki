@@ -1,7 +1,7 @@
 # Installation
 
 NOTE: I tried to install slurm natively on our servers and let the docker containers talk
-to them. This failed because different (incompatible) versions of slurm were pulled out of the repositories on the native (debian) hosts and the (ubuntu) docker hosts.
+to them. This failed because different (incompatible) versions of slurm were pulled out of the repositories on native (debian) and (ubuntu) docker hosts.
 
 ***
 
