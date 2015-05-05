@@ -4,9 +4,9 @@ First make sure that all users submitting to SLURM have the same user and group 
 
     sudo apt-get install slurm-llnl
 
-Open /usr/share/doc/slurm-llnl/slurm-llnl-configurator.html in a web browser, fill it out, press submit button, and save resulting configuration in file /etc/slurm-llnl/slurm.conf.
+Open `/usr/share/doc/slurm-llnl/slurm-llnl-configurator.html` in a web browser, fill it out, press submit button, and save resulting configuration in file `/etc/slurm-llnl/slurm.conf`.
 
-Copy /etc/slurm-llnl/slurm.conf on each node
+Copy `/etc/slurm-llnl/slurm.conf` on each node. Alternatively, put the conf file on a shared file system accessible by all nodes. At CCRI, this file was put at `/data_synology/data/slurm/slurm.conf`.
 
 Create a munge key
 
