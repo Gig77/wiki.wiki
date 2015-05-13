@@ -26,3 +26,29 @@ Request download of dataset
 Download dataset
 
     java -jar EgaDemoClient.jar -p <email> <pwd> -path <target_directory> -dr <label>
+
+### SSH login without password
+
+According to http://www.linuxproblem.org/art_9.html
+
+First log in on A as user a and generate a pair of authentication keys. Do not enter a passphrase:
+
+    a@A:~> ssh-keygen -t rsa
+    Generating public/private rsa key pair.
+    Enter file in which to save the key (/home/a/.ssh/id_rsa): 
+    Created directory '/home/a/.ssh'.
+    Enter passphrase (empty for no passphrase): 
+    Enter same passphrase again: 
+    Your identification has been saved in /home/a/.ssh/id_rsa.
+    Your public key has been saved in /home/a/.ssh/id_rsa.pub.
+    The key fingerprint is:
+    3e:4f:05:79:3a:9f:96:7c:3b:ad:e9:58:37:bc:37:e4 a@A
+
+Append new public key to b@B:.ssh/authorized_keys:
+
+    a@A:~> cat .ssh/id_rsa.pub | ssh b@B 'cat >> .ssh/authorized_keys'
+    b@B's password: 
+
+From now on you can log into B as b from A as a without password:
+
+    a@A:~> ssh b@B
