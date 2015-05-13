@@ -73,3 +73,7 @@ Cancel all running jobs from user
 Take node offline
 
     sudo scontrol update nodename=<nodename> state=down
+
+Take node online
+
+    sudo scontrol update nodename=<nodename> state=idle
