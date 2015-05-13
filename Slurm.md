@@ -69,3 +69,7 @@ See status of all jobs
 Cancel all running jobs from user
 
     scancel -u <user> 
+
+Take node offline
+
+    sudo scontrol update nodename=<nodename> state=down
