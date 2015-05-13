@@ -27,6 +27,10 @@ Download dataset
 
     java -jar EgaDemoClient.jar -p <email> <pwd> -path <target_directory> -dr <label>
 
+Decrypt files
+
+    java -jar EgaDemoClient.jar -p <email> <pwd> --decrypt <file> test
+
 ### SSH login without password
 
 According to http://www.linuxproblem.org/art_9.html
