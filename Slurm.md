@@ -13,13 +13,13 @@ Open `/usr/share/doc/slurm-llnl/slurm-llnl-configurator.html` in a web browser, 
 
 Copy `/etc/slurm-llnl/slurm.conf` on each node. 
 
-Alternatively, put the conf file on a shared file system accessible by all nodes. At CCRI, this file was put at `/data_synology/data/slurm/slurm.conf`. The daemon startup script at `/etc/init.d/slurm-llnl` was modified to point to the new location:
+Alternatively, put the conf file on a shared file system accessible by all nodes. At CCRI, this file was put at `/data_synology/slurm/slurm.conf`. The daemon startup script at `/etc/init.d/slurm-llnl` was modified to point to the new location:
 
-    CONFDIR=/data_synology/data/slurm 
+    CONFDIR=/data_synology/slurm 
 
 Also put symbolic link to original location to please slurm daemon at startup:
 
-    sudo ln -s /data_synology/data/slurm/slurm.conf /etc/slurm-llnl/slurm.conf
+    sudo ln -s /data_synology/slurm/slurm.conf /etc/slurm-llnl/slurm.conf
     sudo chown slurm /etc/slurm-llnl/slurm.conf 
 
 Create a munge key
