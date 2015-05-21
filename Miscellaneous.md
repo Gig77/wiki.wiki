@@ -1,3 +1,27 @@
+### NFS setup
+
+One easy but insecure way to get specific users mapped between NFS client and server is to set these users as nobody-user in `/etc/idmapd.conf`.
+
+/etc/idmapd.conf (biowaste, server)
+
+    [Mapping]
+
+    Nobody-User = STANNANET\christian.frech
+    Nobody-Group = STANNANET\domänen-benutzer 
+
+/etc/idmapd.conf (biohazard, client)
+
+    [Mapping]
+
+    Nobody-User = cf
+    Nobody-Group = cf
+
+After changing `idmapd.conf`, restart the idmap daemon on both client and server:
+
+    sudo /etc/init.d/nfs-common restart
+
+### SSH
+
 Include the following line in /etc/ssh/sshd_config to speed up slow ssh logins
 
     UseDNS no
