@@ -1,6 +1,28 @@
 ### NFS setup
 
-One easy but insecure way to get specific users mapped between NFS client and server is to set these users as nobody-user in `/etc/idmapd.conf`.
+NFS server:
+
+    sudo apt-get install nfs-kernel-server nfs-common
+
+Add directory to be shared to `/etc/exports`. The asterisk * will make this share accessible to all machines in the network:
+
+    /home/cf    *(rw,sync,no_subtree_check)
+
+Restart NFS server:
+
+    sudo /etc/init.d/nfs-kernel-server restart
+
+On the client, only install `nfs-commons`:
+
+    sudo apt-get install nfs-common
+
+Then mount the share:
+
+    sudo mount biohazard:/home/cf/iamp/results /home/STANNANET/christian.frech/iamp/results/
+
+### NFS user mapping
+
+One easy (but insecure) way to get specific users mapped between NFS client and server is to set these users as nobody-user in `/etc/idmapd.conf`.
 
 /etc/idmapd.conf (biowaste, server)
 
