@@ -44,6 +44,30 @@ Test newly created image
     RUN anduril-source-update
     RUN echo y | anduril-local-enable
 
+# Installation Moksiskaan (as clone of an existing installation)
+
+Prepare database dump on existing server
+
+    /opt/moksiskaan/dbDump.sh out /opt/moksiskaan/dumps/moksiskaan-20150327.dbdump
+
+Clone `/opt` directory
+
+    scp -r modicell@modicell:/opt/* /opt/
+
+Remove anduril-bundles if already installed elsewhere
+
+    mv /opt/anduril-bundles/anduril.sequencing /usr/local/share/anduril-bundles/sequencing
+    mv /opt/anduril-bundles/anima /usr/local/share/anduril-bundles/anima    
+    rm -rf /opt/anduril-bundles
+
+rm -rf /opt/hibernate
+ln -s /opt/hibernate-release-4.3.5.Final/ /opt/hibernate
+/opt/moksiskaan/dbDump.sh in /opt/moksiskaan/dumps/moksiskaan-20150327.dbdump
+chmod a+x /opt/moksiskaan/db/piispanhiippa
+export MOKSISKAAN_HOME=/opt/moksiskaan/db
+export HIBERNATE_DIR=/opt/hibernate
+ln -s $MOKSISKAAN_HOME/piispanhiippa /usr/bin/piispanhiippa
+
 # Documentation
 
 * [Anduril API](https://bitbucket.org/anduril-dev/anduril)
