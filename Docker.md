@@ -32,8 +32,8 @@ Install locales (add to dockerfile)
 
 Garbage collection
 
+    docker rm $(docker ps -aq -f status=exited)    
     docker rmi $(docker images -q -f dangling=true)
-    docker rm $(docker ps -aq -f status=exited)
 
 # Docker registry
 
