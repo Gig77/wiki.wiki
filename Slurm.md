@@ -34,7 +34,7 @@ Start slurm service
 
 Make munge happy
 
-    mkdir -p /var/run/munge
+    sudo mkdir -p /var/run/munge
     sudo chown munge /var/run/munge/
     sudo chmod g-w /var/log
     sudo chown munge /etc/munge/munge.key 
