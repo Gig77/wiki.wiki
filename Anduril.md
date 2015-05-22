@@ -27,6 +27,23 @@ Test newly created image
     anduril run --help
     exit
 
+# Dockerfile (Debian Wheezy)
+
+    FROM debian:7.8
+
+    # enable to set specific mirror nearby
+    # RUN sed -i 's/httpredir.debian.org/ftp.at.debian.org/' /etc/apt/sources.list
+
+    RUN echo 'deb http://csbl.fimm.fi/linux/ binary/' > /etc/apt/sources.list.d/anduril.list 
+    RUN apt-get update && apt-get install -y wget
+    RUN wget http://csbl.fimm.fi/linux/anduril_pub.gpg -O - | apt-key add -
+
+    RUN apt-get update && apt-get install -y --force-yes --fix-missing anduril-local-installer
+
+    RUN anduril-source-install -a
+    RUN anduril-source-update
+    RUN echo y | anduril-local-enable
+
 # Documentation
 
 * [Anduril API](https://bitbucket.org/anduril-dev/anduril)
