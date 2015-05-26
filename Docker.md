@@ -39,7 +39,7 @@ Garbage collection
 
 Start registry daemon on biowaste, mount synology directory into conainer where images will be stored
 
-    docker run -d -p 5000:5000 -v /data_synology/data/docker/registry/:/tmp/registry-dev registry:2.0
+    docker run -d -p 5000:5000 -v /data_synology/docker/registry/:/tmp/registry-dev registry:2.0
 
 Re-tag existing image (or create new one with hostname in its name)
 
@@ -61,5 +61,5 @@ Edit /etc/init.d/docker and add the following to DOCKER_OPTS=
 Restart docker service after change to config file, restart anduril container
 
     sudo service docker restart
-    cd /data_synology/data/anduril/docker-images/anduril-moksiskaan
+    cd /data_synology/anduril/docker-images/anduril-master
     sh rebuild-biohazard.sh
