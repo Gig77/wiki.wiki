@@ -50,6 +50,10 @@ Test it
 
 # Administration
 
+See the physical configuration of a node (CPUs, RAM, Sockets, etc.)
+
+    sudo slurmd -C
+
 Update user/group credentials in SLURM after changing them in Linux
 
     scontrol reconfig
