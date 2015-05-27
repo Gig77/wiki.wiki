@@ -28,6 +28,12 @@ Install locales (add to dockerfile)
     sudo locale-gen en_US.UTF-8
     sudo update-locale
 
+Set locale in Debian-based docker
+
+    FROM debian:7.8
+    RUN localedef -c -i en_US -f UTF-8 en_US.UTF-8
+    ENV LANG en_US.UTF-8
+
 # Administration
 
 Garbage collection
