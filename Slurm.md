@@ -56,7 +56,7 @@ See the physical configuration of a node (CPUs, RAM, Sockets, etc.)
 
 Update user/group credentials in SLURM after changing them in Linux
 
-    scontrol reconfig
+    sudo scontrol reconfig
 
 If slurm daemon fails to start without error message, use this command to see what's wrong
 
