@@ -18,7 +18,7 @@ On the client, only install `nfs-commons`:
 
 Then mount the share:
 
-    sudo mount biohazard:/home/cf/iamp/results /home/STANNANET/christian.frech/iamp/results/
+    sudo mount biohazard:/ /mnt/biohazard
 
 ### NFS user mapping
 
