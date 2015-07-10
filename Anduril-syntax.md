@@ -2,7 +2,7 @@
 
 When developing workflow scripts with Anduril, "sourcing in" native code from other scripting languages via `BashEvaluate`, `REvaluate`, and alike is quite handy and thus frequently used. However, there is currently a lot of "clutter" involved when instantiating these evaluate components, which slows down development. This includes connecting output to input ports, assigning file names to output ports, and manual skeleton function calls. In addition, generic evaluate components like `BashEvaluate` have no declarative port names (e.g. `var1` or `optOut1`), which makes inlined code difficult to read and write. 
 
-Much of this verbosity and opacity is avoidable by adopting a new syntax. The key idea here is that the underlying functionality of Anduril stays identical, but the parser is intelligent enough to create all necessary clutter on the side and invisible from the developer.  
+Much of this verbosity and opacity is avoidable by adopting a slightly different syntax. The key idea here is that the underlying functionality of Anduril stays identical, but the parser is intelligent enough to create all necessary clutter on the side and invisible from the developer.  
 
 ## Simple input and output files
 
