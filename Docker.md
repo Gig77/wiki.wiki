@@ -1,10 +1,6 @@
 # Installation
 
-    sudo apt-get install apt-transport-https
-    sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 36A1D7869245C8950F966E92D8576A8BA88D21E9
-    sudo sh -c "echo deb https://get.docker.com/ubuntu docker main > /etc/apt/sources.list.d/docker.list"
-    sudo apt-get update
-    sudo apt-get install lxc-docker
+Follow instructions at [Docker homepage](https://docs.docker.com/installation/ubuntulinux/).
 
 Test if it worked
 
@@ -63,13 +59,26 @@ Check if images is in registry
 
     curl -v -X GET http://biowaste:5000/v2/anduril/rseqc/tags/list
 
-On servers OTHER than biowaste, grant insecure access to this registry
-Edit /etc/init.d/docker and add the following to DOCKER_OPTS=
+On servers OTHER than biowaste, grant insecure access to this registry as shown below (depending on service manager `init.d` or `systemd`).
+
+## init.d
+
+Edit `/etc/init.d/docker` and add the following to DOCKER_OPTS=
 
     DOCKER_OPTS=--insecure-registry=biowaste:5000
 
-Restart docker service after change to config file, restart anduril container
+## systemd
+
+Edit `/lib/systemd/system/docker.service` and change docker daemon startup parameters
+
+    /usr/bin/docker --insecure-registry=biowaste:5000 -d -H fd://
+
+Force re-load of changed config file
+
+    sudo systemctl daemon-reload
+
+## init.d and systemd
+
+Restart docker daemon
 
     sudo service docker restart
-    cd /data_synology/anduril/docker-images/anduril-master
-    sh rebuild-biohazard.sh
