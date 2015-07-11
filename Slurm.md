@@ -1,10 +1,5 @@
 # Installation
 
-NOTE: I tried to install slurm natively on our servers and let the docker containers talk
-to them. This failed because different (incompatible) versions of slurm were pulled out of the repositories on native (debian) and (ubuntu) docker hosts.
-
-***
-
 First make sure that all users submitting to SLURM have the same user and group id on all nodes!
 
     sudo apt-get install slurm-llnl
