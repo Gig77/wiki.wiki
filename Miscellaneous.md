@@ -1,3 +1,9 @@
+### Kill all processes of certain user and name
+
+    ps -u <USER_ID> -o "%p,%c" | grep <PROCESS_NAME> | cut -f 1 -d "," | sudo xargs kill
+
+Default space delimiter cannot be used because `ps` produces right-aligned output with varying number of spaces in front of process ID.
+
 ### NFS setup
 
 NFS server:
