@@ -82,3 +82,49 @@ Force re-load of changed config file
 Restart docker daemon
 
     sudo service docker restart
+
+# Auto-map host user ID and group ID into container
+
+Add `gosu` and entrypoint to Dockerfile:
+
+    RUN gpg --keyserver pool.sks-keyservers.net --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4
+    RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates wget && rm -rf /var/lib/apt/lists/* \
+        && wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/1.2/gosu-$(dpkg --print-architecture)" \
+        && wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/1.2/gosu-$(dpkg --print-architecture).asc" \
+        && gpg --verify /usr/local/bin/gosu.asc \
+        && rm /usr/local/bin/gosu.asc \
+        && chmod +x /usr/local/bin/gosu
+
+    COPY entrypoint.sh /usr/bin/entrypoint.sh
+    ENTRYPOINT ["/usr/bin/entrypoint.sh"]
+
+entrypoint.sh: auto-create login and execute command under current user
+
+    #!/bin/bash
+
+    if [ -z $(getent group $DOCKER_GNAME) ]; then
+      groupadd --system --gid $DOCKER_GID $DOCKER_GNAME
+    fi
+    if [ -z $(getent passwd $DOCKER_UNAME) ]; then
+      useradd --system --gid $DOCKER_GID --uid $DOCKER_UID --home-dir $DOCKER_HOME --shell /bin/bash $DOCKER_UNAME
+    fi
+    export HOME=$DOCKER_HOME
+    echo Running command inside docker: $@ >&2
+    eval exec gosu 10001 /bin/bash -c "'$@'"
+
+Container startup:
+
+    docker run \
+        -it --rm \
+        --net=host \
+        -e DOCKER_UID=$(id -u) \
+        -e DOCKER_UNAME=$(id -un) \
+        -e DOCKER_GID=$(id -g) \
+        -e DOCKER_GNAME=$(id -gn) \
+        -e DOCKER_HOME=$HOME \
+        -w $(pwd) \
+        -v /home:/home \
+        -v /data_synology:/data_synology \
+        -v /data:/data \
+        -v /data2:/data2 \
+        [imagename] [command]
