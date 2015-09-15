@@ -37,7 +37,7 @@ Garbage collection
     docker rm $(docker ps -aq -f status=exited)    
     docker rmi $(docker images -q -f dangling=true)
 
-Image tree to see how images are related
+Display image hierarchy
 
     docker images --tree
 
