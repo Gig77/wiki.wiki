@@ -110,7 +110,7 @@ entrypoint.sh: auto-create login and execute command under current user
     fi
     export HOME=$DOCKER_HOME
     echo Running command inside docker: $@ >&2
-    eval exec gosu 10001 /bin/bash -c "'$@'"
+    eval exec gosu $DOCKER_UID /bin/bash -c "'$@'"
 
 Container startup:
 
