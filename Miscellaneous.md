@@ -108,3 +108,17 @@ Append new public key to b@B:.ssh/authorized_keys:
 From now on you can log into B as b from A as a without password:
 
     a@A:~> ssh b@B
+
+### R: Get colored pathway from WikiPathways via SOAP
+
+    install.packages("SSOAP", repos = "http://www.omegahat.org/R", dependencies = TRUE, type = "source")
+    install.packages("RCurl")
+
+    library(SSOAP)
+    library(RCurl)
+    library(XML)
+    
+    srv = SOAPServer("http://www.wikipathways.org/wpi/webservice/webservice.php");
+    reply = .SOAP(srv, "getColoredPathway", pwId="WP1842", revision="76861", graphId=c("f1419"), color=c("FF0000"), fileType="svg", action=I("getColoredPathway"), handlers=NULL)
+    svg <- base64Decode(xmlValue(getReturnNode(reply)))
+    writeLines(svg, "/home/christian/pathway.svg")
