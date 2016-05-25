@@ -68,6 +68,11 @@ export MOKSISKAAN_HOME=/opt/moksiskaan/db
 export HIBERNATE_DIR=/opt/hibernate
 ln -s $MOKSISKAAN_HOME/piispanhiippa /usr/bin/piispanhiippa
 
+# Misc
+
+Clear execution folder of unused components, keeping alignments and count files
+
+    ls execute | grep -vxf <(cut -f 1 execute/_state) | grep -vP "(gsnap|htseq)" | xargs rm -rf
 # Documentation
 
 * [Anduril API](https://bitbucket.org/anduril-dev/anduril)
