@@ -73,7 +73,7 @@ ln -s $MOKSISKAAN_HOME/piispanhiippa /usr/bin/piispanhiippa
 Clear execution folder of unused components, keeping alignments and count files
 
     cd execute
-    cd execute && ls | grep -vxf <(cut -f 1 _state) | grep -vP "^(gsnap|htseq|_state|output)" | xargs rm -rf && cd ..
+    ls | grep -vxf <(cut -f 1 _state) | grep -vP "^(gsnap|htseq|_state|output)" | xargs rm -rf
 
 # Documentation
 
