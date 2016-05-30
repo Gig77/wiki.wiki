@@ -122,3 +122,10 @@ From now on you can log into B as b from A as a without password:
     reply = .SOAP(srv, "getColoredPathway", pwId="WP1842", revision="76861", graphId=c("f1419"), color=c("FF0000"), fileType="svg", action=I("getColoredPathway"), handlers=NULL)
     svg <- base64Decode(xmlValue(getReturnNode(reply)))
     writeLines(svg, "/home/christian/pathway.svg")
+
+### Map orthologs between human and mouse with biomaRt and using gene symbols
+
+    library(biomaRt)
+    human = useMart(biomart="ENSEMBL_MART_ENSEMBL", host="feb2014.archive.ensembl.org", dataset="hsapiens_gene_ensembl") # GRCh37, v75
+    mouse = useMart(biomart="ENSEMBL_MART_ENSEMBL", host="feb2014.archive.ensembl.org", dataset="mmusculus_gene_ensembl") # GRCm38, v75
+    orthologs <- getLDS(attributes = c("mgi_symbol"), mart = mouse, attributesL = c("hgnc_symbol", "entrezgene"), martL = human)
