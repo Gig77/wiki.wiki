@@ -123,7 +123,7 @@ From now on you can log into B as b from A as a without password:
     svg <- base64Decode(xmlValue(getReturnNode(reply)))
     writeLines(svg, "/home/christian/pathway.svg")
 
-### Map orthologs between human and mouse with biomaRt and using gene symbols
+### Map orthologs between human and mouse with biomaRt using gene symbols
 
     library(biomaRt)
     human = useMart(biomart="ENSEMBL_MART_ENSEMBL", host="feb2014.archive.ensembl.org", dataset="hsapiens_gene_ensembl") # GRCh37, v75
